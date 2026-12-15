@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de implementación Fase 1 · Tempolab × AR Software Lab</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --navy-900:#0a1628; --navy-800:#0e1f38; --navy-700:#142a4a; --navy-600:#1b3a63;
+    --blue-500:#1d5a87; --teal-500:#178a96;
+    --cyan-500:#2bc4d9; --cyan-400:#5fd9e8; --cyan-300:#a3ecf2;
+    --ink:#0a1628; --gray-700:#46505f; --gray-500:#6b7585; --gray-300:#c7cedb;
+    --gray-200:#e3e7ee; --gray-100:#f1f3f7; --white:#fff;
+    --amber:#d98e04; --amber-bg:#fff6e0; --green:#178a5a; --green-bg:#e5f6ee;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--gray-100);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;}
+  .page{max-width:1140px;margin:0 auto;padding:0 0 80px;}
+
+  /* HERO */
+  .hero-outer{background:linear-gradient(150deg,var(--navy-900) 0%,#0d2347 55%,var(--navy-700) 100%);position:relative;overflow:hidden;}
+  .hero-outer::before{content:"";position:absolute;right:-80px;top:-100px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(95,217,232,.13) 0%,rgba(95,217,232,0) 65%);}
+  .hero{max-width:1140px;margin:0 auto;color:var(--white);padding:52px 56px 48px;position:relative;z-index:1;}
+  .brand-row{display:flex;align-items:center;gap:14px;margin-bottom:36px;flex-wrap:wrap;}
+  .brand-logo{width:52px;height:52px;border-radius:50%;border:2px solid rgba(95,217,232,.45);overflow:hidden;flex-shrink:0;box-shadow:0 0 0 4px rgba(95,217,232,.1),0 4px 16px rgba(0,0,0,.35);}
+  .brand-logo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .brand-name{font-size:14px;font-weight:800;letter-spacing:2px;}
+  .brand-tag{font-size:9.5px;letter-spacing:2.5px;color:var(--cyan-300);margin-top:2px;font-weight:600;}
+  .brand-divider{width:1px;height:36px;background:rgba(95,217,232,.25);margin:0 4px;}
+  .brand-client{font-size:12px;color:rgba(163,236,242,.75);letter-spacing:.5px;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--cyan-400);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .eyebrow::before{content:"";display:block;width:24px;height:2px;background:var(--cyan-400);border-radius:2px;}
+  .hero h1{font-size:38px;line-height:1.16;font-weight:800;margin:0 0 14px;max-width:760px;background:linear-gradient(135deg,#fff 0%,#a3ecf2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero p.lead{font-size:15.5px;line-height:1.65;color:#b8c8de;max-width:680px;margin:0;}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px;}
+  .stat{background:rgba(95,217,232,.07);border:1px solid rgba(95,217,232,.2);border-radius:14px;padding:16px 18px;}
+  .stat .n{font-size:26px;font-weight:800;color:var(--white);}
+  .stat .l{font-size:12.5px;color:#b8c8de;margin-top:2px;}
+
+  /* SECTIONS */
+  .section{padding:44px 56px 0;}
+  .section-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--cyan-500);text-transform:uppercase;margin-bottom:8px;}
+  .section h2{font-size:24px;font-weight:800;margin:0 0 10px;color:var(--navy-900);}
+  .section p.desc{font-size:14.5px;color:var(--gray-700);line-height:1.6;max-width:820px;margin:0 0 22px;}
+  .card{background:var(--white);border:1px solid var(--gray-200);border-radius:16px;padding:22px 24px;box-shadow:0 1px 3px rgba(10,22,40,.04);}
+  h3{font-size:16px;margin:0 0 8px;color:var(--navy-900);}
+  ul{margin:0;padding-left:20px;} li{margin:4px 0;font-size:14px;color:var(--gray-700);}
+  li b,p b{color:var(--ink);}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .step{position:relative;background:var(--white);border:1px solid var(--gray-200);border-radius:16px;padding:20px;}
+  .step .num{width:34px;height:34px;border-radius:9px;background:var(--navy-800);color:var(--cyan-400);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:12px;}
+  .step h3{font-size:15px;}
+  .step p{font-size:13.5px;color:var(--gray-700);margin:0 0 12px;}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;}
+  .pill.low{background:var(--green-bg);color:var(--green);}
+  .pill.zero{background:var(--gray-100);color:var(--gray-700);}
+  .pill.meet{background:var(--amber-bg);color:var(--amber);}
+  .step.hl{border:2px solid var(--cyan-500);box-shadow:0 6px 24px rgba(43,196,217,.15);}
+
+  /* TIMELINE */
+  .timeline{background:var(--white);border:1px solid var(--gray-200);border-radius:16px;overflow-x:auto;}
+  .tl{min-width:860px;}
+  .tl-head,.tl-row{display:grid;grid-template-columns:230px repeat(6,1fr);}
+  .tl-head div{padding:12px 8px;font-size:11.5px;font-weight:700;color:var(--gray-500);border-bottom:1px solid var(--gray-200);text-align:center;}
+  .tl-head div small{display:block;font-weight:500;color:var(--gray-500);}
+  .tl-head div:first-child{text-align:left;padding-left:18px;}
+  .tl-row{border-bottom:1px solid var(--gray-100);align-items:center;min-height:54px;}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-label{padding:10px 18px;font-size:13px;font-weight:700;color:var(--navy-900);}
+  .tl-label small{display:block;font-weight:500;color:var(--gray-500);font-size:11.5px;}
+  .bar{height:30px;border-radius:8px;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;padding:0 10px;margin:0 4px;white-space:nowrap;overflow:hidden;}
+  .b-prep{background:var(--gray-700);} .b-build{background:var(--navy-600);} .b-meet{background:var(--amber);} .b-run{background:var(--teal-500);} .b-acta{background:var(--navy-900);}
+  .tl-note{font-size:12.5px;color:var(--gray-500);padding:12px 18px;border-top:1px solid var(--gray-200);background:var(--gray-100);}
+
+  /* CHECKLIST */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .chk-group h3{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .chk-group h3 .cnt{font-size:11.5px;font-weight:700;color:var(--gray-500);}
+  .chk{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--gray-100);cursor:pointer;}
+  .chk:first-of-type{border-top:none;}
+  .chk input{margin-top:3px;width:17px;height:17px;accent-color:var(--teal-500);flex-shrink:0;cursor:pointer;}
+  .chk .t{font-size:14px;color:var(--ink);font-weight:600;}
+  .chk .d{font-size:12.8px;color:var(--gray-700);margin-top:2px;}
+  .chk.done .t{text-decoration:line-through;color:var(--gray-500);}
+  .who{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--gray-100);color:var(--gray-700);margin-left:6px;vertical-align:1px;}
+  .progress{height:8px;background:var(--gray-200);border-radius:8px;overflow:hidden;margin:6px 0 18px;max-width:420px;}
+  .progress div{height:100%;background:linear-gradient(90deg,var(--teal-500),var(--cyan-500));width:0;transition:width .3s;}
+  .progress-label{font-size:13px;color:var(--gray-700);font-weight:600;}
+
+  /* CALLOUTS */
+  .callout{display:flex;gap:14px;border-radius:14px;padding:16px 20px;margin-top:16px;font-size:14px;}
+  .callout.info{background:#e8f6fa;border:1px solid #bfe7f0;color:#0e4a5a;}
+  .callout.warn{background:var(--amber-bg);border:1px solid #f3d999;color:#6b4800;}
+  .callout .ic{font-size:20px;line-height:1;}
+  .callout p{margin:0;}
+
+  /* TABLES */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gray-500);padding:10px 12px;border-bottom:2px solid var(--gray-200);}
+  td{padding:11px 12px;border-bottom:1px solid var(--gray-100);color:var(--gray-700);vertical-align:top;}
+  td b{color:var(--ink);}
+  td.time{white-space:nowrap;font-weight:700;color:var(--navy-600);}
+  .table-card{background:var(--white);border:1px solid var(--gray-200);border-radius:16px;padding:6px 10px;overflow-x:auto;}
+
+  /* BUILD CARDS */
+  .bcard .tag{font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--cyan-500);text-transform:uppercase;margin-bottom:6px;}
+  .bcard p{font-size:13.5px;color:var(--gray-700);margin:0 0 10px;}
+
+  /* DARK BAND */
+  .band{margin:44px 56px 0;background:linear-gradient(150deg,var(--navy-900),var(--navy-700));border-radius:20px;color:#fff;padding:30px 34px;}
+  .band h2{color:#fff;margin:0 0 8px;font-size:22px;}
+  .band p{color:#b8c8de;font-size:14.5px;margin:0;}
+  .band .grid3{margin-top:20px;}
+  .band .mini{background:rgba(95,217,232,.07);border:1px solid rgba(95,217,232,.2);border-radius:12px;padding:14px 16px;}
+  .band .mini b{color:var(--cyan-300);display:block;font-size:13px;margin-bottom:4px;}
+  .band .mini span{font-size:13px;color:#d3deec;}
+
+  /* PHASES */
+  .phases{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  .ph{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;padding:14px;font-size:13px;color:var(--gray-700);}
+  .ph b{display:block;color:var(--navy-900);font-size:13.5px;margin-bottom:4px;}
+  .ph.now{border:2px solid var(--cyan-500);}
+  .ph .s{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--cyan-500);margin-bottom:4px;}
+
+  .footer{margin:56px 56px 0;padding-top:24px;border-top:1px solid var(--gray-300);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .footer-brand{display:flex;align-items:center;gap:10px;}
+  .footer-logo{width:34px;height:34px;border-radius:50%;overflow:hidden;}
+  .footer-logo img{width:100%;height:100%;object-fit:cover;}
+  .footer-tag{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--navy-900);}
+  .footer-meta{font-size:12px;color:var(--gray-500);}
+
+  nav.toc{position:sticky;top:0;z-index:5;background:rgba(241,243,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--gray-200);}
+  nav.toc div{max-width:1140px;margin:0 auto;padding:10px 56px;display:flex;gap:18px;overflow-x:auto;}
+  nav.toc a{font-size:12.5px;font-weight:700;color:var(--gray-700);text-decoration:none;white-space:nowrap;}
+  nav.toc a:hover{color:var(--teal-500);}
+
+  @media (max-width:900px){
+    .hero{padding:40px 24px 36px;} .hero h1{font-size:29px;}
+    .section{padding:34px 20px 0;} .band{margin:34px 20px 0;padding:24px;} .footer{margin:44px 20px 0;}
+    nav.toc div{padding:10px 20px;}
+    .hero-stats,.steps{grid-template-columns:1fr 1fr;}
+    .grid2,.grid3{grid-template-columns:1fr;}
+    .phases{grid-template-columns:1fr 1fr;}
+  }
+  @media print{ nav.toc{display:none;} .chk input{display:none;} body{background:#fff;} }
+</style>
+</head>
+<body>
+
+<div class="hero-outer">
+  <div class="hero">
+    <div class="brand-row">
+      <div class="brand-logo"><img src="banner_logo.png" alt="AR Software Lab"></div>
+      <div>
+        <div class="brand-name">AR SOFTWARE LAB</div>
+        <div class="brand-tag">CONECTA · INTEGRA · AUTOMATIZA</div>
+      </div>
+      <div class="brand-divider"></div>
+      <div class="brand-client">Plan de trabajo para Tempolab</div>
+    </div>
+    <div class="eyebrow">Plan de implementación · Fase 1</div>
+    <h1>Base central de trabajadores y asistente de WhatsApp con IA</h1>
+    <p class="lead">Sabemos que diciembre y enero son meses de cierre para Tempolab. Por eso organizamos la Fase 1 para que el equipo dedique el menor tiempo posible: ustedes nos envían la información y los accesos sin necesidad de reuniones, nosotros construimos todo, y nos vemos <b style="color:#fff">una sola vez</b> para conectar, entregar y probar.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="n">1</div><div class="l">sesión de trabajo con el equipo de Tempolab</div></div>
+      <div class="stat"><div class="n">≈ 2 h</div><div class="l">para reunir información y accesos, sin reunión</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">líneas de WhatsApp conectadas al asistente</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">horas del área contable en esta fase</div></div>
+    </div>
+  </div>
+</div>
+
+<nav class="toc"><div>
+  <a href="#como">Cómo trabajamos</a>
+  <a href="#cronograma">Cronograma</a>
+  <a href="#necesitamos">Lo que necesitamos</a>
+  <a href="#construimos">Lo que construimos</a>
+  <a href="#sesion">La sesión</a>
+  <a href="#entrega">Entrega y aprobación</a>
+  <a href="#costos">Costos mensuales</a>
+</div></nav>
+
+<div class="page">
+
+  <!-- COMO -->
+  <div class="section" id="como">
+    <div class="section-eyebrow">Modelo de trabajo</div>
+    <h2>Cuatro pasos, una sola reunión</h2>
+    <p class="desc">Todo lo que se puede adelantar sin el equipo de Tempolab, lo adelantamos nosotros. El tiempo de ustedes se concentra en dos momentos: reunir la información al inicio y la sesión de entrega.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Alistamiento</h3>
+        <p>Ustedes nos comparten archivos, crean las cuentas a nombre de Tempolab y nos dan acceso. Todo por WhatsApp y una carpeta compartida.</p>
+        <span class="pill low">Tempolab: ≈ 2 h, sin reunión</span>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Construcción</h3>
+        <p>Configuramos la base, migramos los datos, armamos el asistente y lo probamos con números de prueba.</p>
+        <span class="pill zero">Tempolab: sin tiempo</span>
+      </div>
+      <div class="step hl">
+        <div class="num">03</div>
+        <h3>Sesión única</h3>
+        <p>Conectamos las 6 líneas, probamos en vivo con ustedes, capacitamos a las coordinadoras y dejamos el asistente activo.</p>
+        <span class="pill meet">Tempolab: ½ jornada</span>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>Acompañamiento</h3>
+        <p>Dos semanas en las que vigilamos el asistente, ajustamos respuestas y resolvemos dudas por WhatsApp. Cierra con el acta de entrega.</p>
+        <span class="pill zero">Tempolab: solo si surge algo</span>
+      </div>
+    </div>
+    <div class="callout info"><div class="ic">ℹ️</div><p>Durante la construcción no les vamos a escribir por cada duda. Si algo nos bloquea, juntamos las preguntas en <b>un solo mensaje</b> para Claudia. El área contable (Nelly) no participa en esta fase; su turno llega en la Fase 5.</p></div>
+  </div>
+
+  <!-- CRONOGRAMA -->
+  <div class="section" id="cronograma">
+    <div class="section-eyebrow">Cronograma</div>
+    <h2>De hoy a la entrega</h2>
+    <p class="desc">Fechas propuestas. La fecha de la sesión la confirmamos con Claudia según la agenda de cierre de Tempolab; si necesitan moverla, el resto del plan se corre con ella.</p>
+    <div class="timeline"><div class="tl">
+      <div class="tl-head">
+        <div>Etapa</div>
+        <div>Sem 1<small>15–19 dic</small></div>
+        <div>Sem 2<small>21–24 dic</small></div>
+        <div>Sem 3<small>28 dic–1 ene</small></div>
+        <div>Sem 4<small>5–8 ene</small></div>
+        <div>Sem 5<small>12–15 ene</small></div>
+        <div>Sem 6<small>18–22 ene</small></div>
+      </div>
+      <div class="tl-row"><div class="tl-label">01 · Alistamiento<small>Información, cuentas y accesos</small></div><div class="bar b-prep" style="grid-column:2/3">Checklist Tempolab</div></div>
+      <div class="tl-row"><div class="tl-label">Verificación de Meta<small>Corre en paralelo, la hace Meta</small></div><div class="bar b-prep" style="grid-column:2/5;opacity:.65">Trámite del portafolio comercial</div></div>
+      <div class="tl-row"><div class="tl-label">02 · Construcción<small>Solo AR Software Lab</small></div><div class="bar b-build" style="grid-column:3/6">Base · migración · asistente · pruebas internas</div></div>
+      <div class="tl-row"><div class="tl-label">03 · Sesión única<small>Mar 12 o mié 13 de enero</small></div><div class="bar b-meet" style="grid-column:6/7">Sesión única</div></div>
+      <div class="tl-row"><div class="tl-label">04 · Acompañamiento<small>Ajustes sin reuniones</small></div><div class="bar b-run" style="grid-column:6/8">Monitoreo y ajustes</div></div>
+      <div class="tl-row"><div class="tl-label">Acta de entrega<small>Aprobación de la Fase 1</small></div><div class="bar b-acta" style="grid-column:7/8">Vie 22 ene</div></div>
+      <div class="tl-note">Festivos: 25 de diciembre, 1 de enero y lunes 11 de enero (Reyes). La construcción sigue durante los festivos sin requerir a nadie de Tempolab.</div>
+    </div></div>
+  </div>
+
+  <!-- NECESITAMOS -->
+  <div class="section" id="necesitamos">
+    <div class="section-eyebrow">Paso 01 · Alistamiento</div>
+    <h2>Lo que necesitamos de Tempolab</h2>
+    <p class="desc">Ideal antes del <b>viernes 19 de diciembre</b>. Pueden marcar cada punto a medida que lo envían (las marcas se guardan en este navegador). Los archivos con datos de trabajadores van en una carpeta compartida de Tempolab, nunca por WhatsApp ni por correo.</p>
+    <div class="progress-label" id="progLabel">0 de 0 listos</div>
+    <div class="progress"><div id="progBar"></div></div>
+
+    <div class="grid2">
+      <div class="card chk-group">
+        <h3>A. Información <span class="cnt" data-cnt="A"></span></h3>
+        <label class="chk" data-g="A"><input type="checkbox" data-id="a1"><div><div class="t">Excel de trabajadores activos <span class="who">Coordinadoras</span></div><div class="d">El que maneja cada coordinadora: nombre, cédula, celular, cargo, empresa cliente, fecha de inicio y fin del contrato y tipo de contrato. Tal como está, nosotros lo limpiamos.</div></div></label>
+        <label class="chk" data-g="A"><input type="checkbox" data-id="a2"><div><div class="t">Listado de trabajadores retirados <span class="who">Coordinadoras</span></div><div class="d">Con los mismos datos. Así el asistente también reconoce a quien ya no trabaja con Tempolab.</div></div></label>
+        <label class="chk" data-g="A"><input type="checkbox" data-id="a3"><div><div class="t">Empresas cliente y coordinadora de cada una <span class="who">Claudia</span></div><div class="d">Una lista simple: empresa → coordinadora responsable → línea de WhatsApp que la atiende.</div></div></label>
+        <label class="chk" data-g="A"><input type="checkbox" data-id="a4"><div><div class="t">Usuarios del equipo <span class="who">Claudia</span></div><div class="d">Nombre, correo y rol de cada persona que va a usar la base (coordinadoras y quien administre).</div></div></label>
+        <label class="chk" data-g="A"><input type="checkbox" data-id="a5"><div><div class="t">Preguntas frecuentes y sus respuestas <span class="who">Coordinadoras</span></div><div class="d">Lo que más preguntan los trabajadores y cómo se responde hoy. Sirven pantallazos de chats reales. Con esto armamos la base de conocimiento de la IA.</div></div></label>
+        <label class="chk" data-g="A"><input type="checkbox" data-id="a6"><div><div class="t">Reglas para pasar a una persona <span class="who">Claudia</span></div><div class="d">Qué temas debe atender siempre una coordinadora, horario de atención y qué responder fuera de horario.</div></div></label>
+        <label class="chk" data-g="A"><input type="checkbox" data-id="a7"><div><div class="t">Política de tratamiento de datos <span class="who">Claudia</span></div><div class="d">O el aviso de privacidad vigente, para incluirlo en el saludo del asistente.</div></div></label>
+      </div>
+
+      <div>
+        <div class="card chk-group">
+          <h3>B. Cuentas a nombre de Tempolab <span class="cnt" data-cnt="B"></span></h3>
+          <label class="chk" data-g="B"><input type="checkbox" data-id="b1"><div><div class="t">Airtable plan Team <span class="who">Claudia</span></div><div class="d">Creada con un correo corporativo y la tarjeta de Tempolab. Nos invitan como colaboradores con permiso de creador.</div></div></label>
+          <label class="chk" data-g="B"><input type="checkbox" data-id="b2"><div><div class="t">Portafolio comercial de Meta (Business Manager) <span class="who">Claudia</span></div><div class="d">Si ya existe, nos agregan como administradores. Si no, lo creamos juntos en 15 minutos por videollamada o llamada.</div></div></label>
+          <label class="chk" data-g="B"><input type="checkbox" data-id="b3"><div><div class="t">Verificación del negocio en Meta <span class="who">Claudia</span></div><div class="d">Pide el RUT y el certificado de Cámara de Comercio. Conviene iniciarla ya, porque Meta se puede tardar varios días.</div></div></label>
+          <label class="chk" data-g="B"><input type="checkbox" data-id="b4"><div><div class="t">Método de pago en Meta, servidor e IA <span class="who">Claudia</span></div><div class="d">Una tarjeta para los mensajes que pasen el cupo gratis de WhatsApp, el servidor de automatizaciones (n8n) y el proveedor de IA. Nosotros dejamos configurado todo.</div></div></label>
+        </div>
+        <div class="card chk-group" style="margin-top:16px">
+          <h3>C. Las 6 líneas de WhatsApp <span class="cnt" data-cnt="C"></span></h3>
+          <label class="chk" data-g="C"><input type="checkbox" data-id="c1"><div><div class="t">Listado de las 6 líneas <span class="who">Claudia</span></div><div class="d">Número, quién la usa, qué empresas atiende y si hoy está en WhatsApp normal o en WhatsApp Business.</div></div></label>
+          <label class="chk" data-g="C"><input type="checkbox" data-id="c2"><div><div class="t">Todas las líneas en WhatsApp Business <span class="who">Quien tenga cada celular</span></div><div class="d">Las que estén en WhatsApp normal se pasan a WhatsApp Business conservando los chats. Les enviamos un instructivo de 5 minutos.</div></div></label>
+          <label class="chk" data-g="C"><input type="checkbox" data-id="c3"><div><div class="t">App actualizada en cada celular <span class="who">Quien tenga cada celular</span></div><div class="d">Requisito de Meta para conectar la línea sin perder la app ni el historial.</div></div></label>
+        </div>
+      </div>
+    </div>
+    <div class="callout warn"><div class="ic">⚠️</div><p><b>Si algo no alcanza a llegar antes del 19 de diciembre</b>, avanzamos con lo que haya y lo completamos al inicio de la semana 4. Lo único que no puede esperar es la verificación de Meta, porque no depende de nosotros.</p></div>
+  </div>
+
+  <!-- CONSTRUIMOS -->
+  <div class="section" id="construimos">
+    <div class="section-eyebrow">Paso 02 · Construcción</div>
+    <h2>Lo que construimos mientras ustedes cierran el año</h2>
+    <p class="desc">Del 21 de diciembre al 8 de enero. No requiere tiempo de Tempolab.</p>
+    <div class="grid3">
+      <div class="card bcard">
+        <div class="tag">Base central</div>
+        <h3>Airtable</h3>
+        <p>Una sola base que reemplaza los Excel de cada coordinadora.</p>
+        <ul>
+          <li>Tablas de trabajadores, contratos, empresas cliente, coordinadoras y solicitudes.</li>
+          <li>Migración de activos y retirados, con limpieza de duplicados por cédula.</li>
+          <li>Reporte de inconsistencias (cédulas repetidas, celulares vacíos, fechas faltantes) para revisarlo en la sesión.</li>
+          <li>Una interfaz por coordinadora, donde ve solo sus empresas.</li>
+        </ul>
+      </div>
+      <div class="card bcard">
+        <div class="tag">Asistente</div>
+        <h3>WhatsApp con IA</h3>
+        <p>Responde a los trabajadores a cualquier hora, en las 6 líneas.</p>
+        <ul>
+          <li>Reconoce al trabajador por su celular o su cédula.</li>
+          <li>Menú de opciones y respuestas en lenguaje natural a partir de la base de conocimiento.</li>
+          <li>Pasa la conversación a la coordinadora cuando el tema lo requiere o el trabajador lo pide.</li>
+          <li>Solo responde temas de Tempolab.</li>
+          <li>Cada solicitud queda registrada en la base.</li>
+        </ul>
+      </div>
+      <div class="card bcard">
+        <div class="tag">Conocimiento y soporte</div>
+        <h3>Base de conocimiento</h3>
+        <p>Las respuestas del asistente viven en una tabla que el equipo puede editar.</p>
+        <ul>
+          <li>Preguntas frecuentes cargadas a partir de lo que nos envíen.</li>
+          <li>Las coordinadoras actualizan una respuesta sin programar nada.</li>
+          <li>Automatizaciones en n8n con alertas si algo falla.</li>
+          <li>Pruebas internas con números de prueba antes de la sesión.</li>
+          <li>Guía rápida de uso para las coordinadoras.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESION -->
+  <div class="section" id="sesion">
+    <div class="section-eyebrow">Paso 03 · Sesión única</div>
+    <h2>La sesión: configuramos, entregamos y probamos</h2>
+    <p class="desc">Propuesta: <b>martes 12 o miércoles 13 de enero, de 8:00 a 11:30 a. m.</b>, presencial en las oficinas de Tempolab. La conexión de cada línea se hace escaneando un código QR con el celular de esa línea, por eso recomendamos que sea presencial.</p>
+
+    <div class="grid2" style="margin-bottom:16px">
+      <div class="card">
+        <h3>Quiénes asisten</h3>
+        <ul>
+          <li><b>Claudia</b>, para aprobar y resolver decisiones en el momento.</li>
+          <li><b>Las coordinadoras</b>, que serán las usuarias del día a día.</li>
+          <li>Quien tenga cada uno de los <b>6 celulares</b> (puede ser la misma coordinadora).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Qué traer</h3>
+        <ul>
+          <li>Los 6 celulares de las líneas, con carga, internet y WhatsApp Business actualizado.</li>
+          <li>Un celular personal por coordinadora, para escribir como si fuera un trabajador.</li>
+          <li>Un computador por coordinadora con acceso a su correo (para entrar a Airtable).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Hora</th><th>Bloque</th><th>Qué hacemos</th></tr></thead>
+        <tbody>
+          <tr><td class="time">8:00 – 8:20</td><td><b>Revisión de la base</b></td><td>Repasamos los datos migrados y resolvemos el reporte de inconsistencias.</td></tr>
+          <tr><td class="time">8:20 – 9:20</td><td><b>Conexión de las 6 líneas</b></td><td>Conectamos cada línea al asistente con el código QR, unos 10 minutos por línea. La app sigue funcionando en el celular.</td></tr>
+          <tr><td class="time">9:20 – 10:00</td><td><b>Pruebas en vivo</b></td><td>Cada coordinadora escribe desde su celular personal y recorremos los casos de prueba de abajo.</td></tr>
+          <tr><td class="time">10:00 – 10:45</td><td><b>Capacitación</b></td><td>Cómo usar su interfaz, cómo tomar una conversación que el asistente les pasa y cómo editar la base de conocimiento.</td></tr>
+          <tr><td class="time">10:45 – 11:30</td><td><b>Activación y cierre</b></td><td>Ajustamos lo que haya salido en las pruebas, dejamos el asistente activo y entregamos la guía rápida.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:26px 0 10px">Casos de prueba</h3>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>#</th><th>Situación</th><th>Resultado esperado</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Escribe un trabajador activo con una pregunta frecuente</td><td>Lo reconoce y responde con la información de la base de conocimiento.</td></tr>
+          <tr><td>2</td><td>Escribe un trabajador retirado</td><td>Lo reconoce como retirado y le responde según las reglas definidas.</td></tr>
+          <tr><td>3</td><td>Escribe un número que no está en la base</td><td>Le pide la cédula para identificarlo; si no aparece, lo pasa a una persona.</td></tr>
+          <tr><td>4</td><td>El trabajador pide hablar con una persona</td><td>La conversación pasa a la coordinadora de su empresa y queda registrada.</td></tr>
+          <tr><td>5</td><td>Pregunta algo que no está en la base de conocimiento</td><td>No inventa: lo dice y pasa la conversación a una persona.</td></tr>
+          <tr><td>6</td><td>Pregunta algo ajeno a Tempolab</td><td>Responde amablemente que solo atiende temas de Tempolab.</td></tr>
+          <tr><td>7</td><td>Escribe fuera del horario de atención</td><td>Responde lo que pueda y avisa cuándo lo atiende una persona.</td></tr>
+          <tr><td>8</td><td>Envía un audio, una foto o un documento</td><td>Lo recibe y lo deja disponible para la coordinadora.</td></tr>
+          <tr><td>9</td><td>Una coordinadora cambia una respuesta en la base de conocimiento</td><td>El asistente usa la respuesta nueva de inmediato.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ENTREGA -->
+  <div class="section" id="entrega">
+    <div class="section-eyebrow">Paso 04 · Acompañamiento y aprobación</div>
+    <h2>Entrega y aprobación de la Fase 1</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Acompañamiento (13 al 22 de enero)</h3>
+        <ul>
+          <li>Revisamos a diario las conversaciones que el asistente no supo resolver y completamos la base de conocimiento.</li>
+          <li>Las dudas del equipo se atienden por un grupo de WhatsApp, sin reuniones.</li>
+          <li>Al cierre les enviamos un resumen: solicitudes atendidas, cuántas se pasaron a una persona y ajustes realizados.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Criterios para aprobar la fase</h3>
+        <ul>
+          <li>Base central con trabajadores activos y retirados migrados.</li>
+          <li>Interfaces funcionando para cada coordinadora.</li>
+          <li>Las 6 líneas conectadas y respondiendo.</li>
+          <li>Los 9 casos de prueba superados.</li>
+          <li>Base de conocimiento cargada y editable por el equipo.</li>
+          <li>Equipo capacitado y guía rápida entregada.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout info"><div class="ic">✅</div><p>Con los criterios cumplidos firmamos el <b>acta de entrega</b> de la Fase 1. Desde ahí corren los 30 días de garantía de la fase y queda lista la base para la Fase 2 (certificaciones laborales), que usa esta misma información.</p></div>
+  </div>
+
+  <!-- COSTOS -->
+  <div class="section" id="costos">
+    <div class="section-eyebrow">Costos mensuales</div>
+    <h2>Herramientas que asume Tempolab</h2>
+    <p class="desc">Como se acordó en la propuesta, las herramientas quedan a nombre de Tempolab y se pagan directamente al proveedor. Precios de referencia, sujetos a cambios de cada proveedor.</p>
+    <div class="table-card">
+      <table>
+        <thead><tr><th>Herramienta</th><th>Para qué</th><th>Referencia</th></tr></thead>
+        <tbody>
+          <tr><td><b>Airtable Team</b></td><td>Base central e interfaces</td><td>USD 20 por editor al mes con pago anual (USD 24 con pago mensual). Quien solo consulta no paga.</td></tr>
+          <tr><td><b>n8n en servidor propio</b></td><td>Automatizaciones y conexión con WhatsApp</td><td>USD 5 a 10 al mes.</td></tr>
+          <tr><td><b>WhatsApp (Meta)</b></td><td>Mensajes del asistente</td><td>Cupo mensual gratis por número; lo que lo supere se cobra por mensaje según la tarifa de Meta para Colombia.</td></tr>
+          <tr><td><b>Proveedor de IA</b></td><td>Respuestas en lenguaje natural</td><td>USD 10 a 30 al mes, según el volumen de conversaciones.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROXIMAS FASES -->
+  <div class="section">
+    <div class="section-eyebrow">Hoja de ruta completa</div>
+    <h2>Dónde queda la Fase 1</h2>
+    <p class="desc">La base central es el cimiento de las demás fases. Cada una se inicia por separado, cuando Tempolab lo decida.</p>
+    <div class="phases">
+      <div class="ph now"><div class="s">Ahora</div><b>Fase 1 · Base central y asistente de WhatsApp</b>Trabajadores en un solo lugar y WhatsApp respondiendo.</div>
+      <div class="ph"><div class="s">Fase 2</div><b>Certificaciones laborales</b>El trabajador la pide por WhatsApp y la recibe al instante.</div>
+      <div class="ph"><div class="s">Fase 3</div><b>Turnos y novedades</b>Horarios estándar y recargos calculados solos.</div>
+      <div class="ph"><div class="s">Fase 4</div><b>Hojas de vida digitales</b>Carpetas completas y alertas de documentos faltantes.</div>
+      <div class="ph"><div class="s">Fase 5</div><b>Contabilización en World Office</b>Causación de facturas y egresos listos para importar.</div>
+    </div>
+  </div>
+
+  <div class="band">
+    <h2>En resumen</h2>
+    <p>Lo único que necesitamos antes del 19 de diciembre es la información y los accesos de la lista. Lo demás lo hacemos nosotros, y nos vemos una sola vez en enero para dejar todo funcionando.</p>
+    <div class="grid3">
+      <div class="mini"><b>Esta semana</b><span>Checklist de información, cuentas y líneas.</span></div>
+      <div class="mini"><b>12 o 13 de enero</b><span>Sesión única de ½ jornada con los 6 celulares.</span></div>
+      <div class="mini"><b>22 de enero</b><span>Acta de entrega de la Fase 1.</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="banner_logo.png" alt="AR Software Lab"></div>
+      <div class="footer-tag">AR SOFTWARE LAB</div>
+    </div>
+    <div class="footer-meta">Plan de implementación · Fase 1 · Tempolab · Diciembre 2026</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const KEY='tempolab-f1-checklist';
+  let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  const boxes=[...document.querySelectorAll('.chk input')];
+  function render(){
+    let done=0;
+    boxes.forEach(b=>{const on=!!state[b.dataset.id];b.checked=on;b.closest('.chk').classList.toggle('done',on);if(on)done++;});
+    document.getElementById('progLabel').textContent=done+' de '+boxes.length+' listos';
+    document.getElementById('progBar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+    document.querySelectorAll('[data-cnt]').forEach(el=>{
+      const g=el.dataset.cnt; const items=[...document.querySelectorAll('.chk[data-g="'+g+'"] input')];
+      el.textContent=items.filter(i=>i.checked).length+'/'+items.length;
+    });
+  }
+  boxes.forEach(b=>b.addEventListener('change',()=>{state[b.dataset.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}render();}));
+  render();
+})();
+</script>
+</body>
+</html>
